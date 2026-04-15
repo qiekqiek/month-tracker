@@ -1,0 +1,310 @@
+/* --- 基础容器 --- */
+.mb-wrapper {
+    width: 100%;
+    margin-bottom: 70px;
+    font-family: var(--font-interface);
+    user-select: none;
+}
+
+.mb-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+}
+
+.mb-title {
+    font-size: 1.8em;
+    color: var(--text-normal);
+    font-weight: 600;
+}
+
+/* --- 统计面板：优化并排布局，适配高缩放 --- */
+.mb-stats-bar {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 12px 20px;
+    margin-bottom: 25px;
+    background: var(--background-secondary);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--background-modifier-border);
+}
+
+.mb-stat-item {
+    display: flex;
+    flex-direction: row; 
+    align-items: center;
+    gap: 8px;
+    min-width: 85px; 
+}
+
+.mb-stat-icon {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.mb-stat-v {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.1;
+    font-family: var(--font-monospace);
+    white-space: nowrap;
+}
+
+/* --- 图表主区域 --- */
+.mb-graph-area {
+    display: flex;
+    height: 420px;
+}
+
+.mb-days-area {
+    flex: 1;
+    display: flex;
+    position: relative;
+    gap: 1px;
+}
+
+.mb-day-col {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    border-right: 0.5px dashed var(--background-modifier-border);
+    box-sizing: border-box;
+}
+
+.mb-day-col:last-child {
+    border-right: none;
+}
+
+/* --- 任务色块 --- */
+.mb-task-block {
+    position: absolute;
+    width: 100%;
+    left: 0;
+    border-radius: 0;
+    opacity: 1; /* 强制纯色，取消半透明 */
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none !important;
+    outline: none !important;
+    margin: 0 !important;
+    min-height: 1.5px; /* 防止极短任务不可见 */
+    border-top: 0.5px solid rgba(255, 255, 255, 0.15) !important; /* 增加一点物理分割线 */
+}
+
+/* 读取 JS 传来的分类颜色变量 */
+.mb-task-block.cat-学习 { background-color: var(--c-学习); }
+.mb-task-block.cat-工作 { background-color: var(--c-工作); }
+.mb-task-block.cat-生活 { background-color: var(--c-生活); }
+.mb-task-block.cat-娱乐 { background-color: var(--c-娱乐); }
+.mb-task-block.cat-睡觉 { background-color: var(--c-睡觉); }
+
+.mb-task-block:hover {
+    z-index: 10;
+    filter: brightness(1.2);
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* --- 浮窗 (Tooltip) --- */
+.mb-task-block::after {
+    content: attr(data-tip);
+    position: absolute;
+    display: none;
+    z-index: 100;
+    bottom: 100%;
+    background: var(--background-primary);
+    color: var(--text-normal);
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--background-modifier-border);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+    font-size: 15px;
+    white-space: pre-wrap;
+    width: max-content;
+    max-width: 350px;
+    pointer-events: none;
+    line-height: 1.5;
+    font-weight: 600;
+    text-align: left;
+}
+
+.mb-task-block:hover::after {
+    display: block;
+}
+
+.tip-center::after { left: 50%; transform: translate(-50%, -8px); }
+.tip-left::after { left: 0; transform: translate(0, -8px); }
+.tip-right::after { left: auto; right: 0; transform: translate(0, -8px); }
+
+/* --- X轴：文字居中，轴线垫底 --- */
+/* --- X轴：文字居中，轴线垫底 --- */
+.mb-x-axis {
+    display: flex;
+    margin-top: 6px; 
+    gap: 1px;
+    overflow: hidden; /* 加入这一行，把戳出去的幽灵宽度直接一刀切掉 */
+}
+
+.mb-x-label {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    height: 55px; /* 2. 关键：给 19px 的倾斜大字留足垂直空间，把底部的红绿线往下推 */
+    position: relative;
+    box-sizing: border-box;
+}
+
+.mb-x-text {
+    display: block;
+    font-size: 19px; /* 你设置的大字体 */
+    color: var(--text-muted);
+    font-family: var(--font-monospace);
+    white-space: nowrap;
+    margin-top: 0;
+    transform-origin: top center; 
+    transform: translateX(-9px) translateY(15px) rotate(-60deg);
+}
+
+/* --- 探照灯模式 (文档属性高亮过滤) --- */
+
+/* 未命中的色块变暗并褪色 */
+.mb-task-block.hl-dim {
+    opacity: 0.15 !important;
+    filter: grayscale(80%);
+}
+
+/* 命中的目标色块强化发光 */
+.mb-task-block.hl-focus {
+    opacity: 1 !important;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+    border-left: 2px solid rgba(255, 255, 255, 0.9) !important;
+    border-right: 2px solid rgba(255, 255, 255, 0.9) !important;
+    z-index: 5;
+}
+
+/* 鼠标指向被暗化的色块时，临时恢复显示 */
+.mb-task-block.hl-dim:hover {
+    opacity: 1 !important;
+    filter: none;
+    z-index: 10;
+}
+
+/* --- 生物钟基准虚线 --- */
+/* 生物钟基准虚线 */
+.mb-ref-line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 0;
+    border-top: 2px dashed rgba(0, 255, 255, 0.9); 
+    pointer-events: none; 
+    z-index: 2; 
+}
+
+/* 专注块：半透明斜纹覆盖层 */
+.mb-focus-band {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    /* 使用斜向重复渐变画出斑马纹，透明与半透明白色交替 */
+    background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 4px,
+        rgba(255, 255, 255, 0.8) 4px,
+        rgba(255, 255, 255, 0.2) 8px
+    );
+    pointer-events: none;
+    z-index: 5; /* 关键：放到 5，让它浮在任务色块（通常是 z-index 默认或较低）上面 */
+}
+
+/* 未记录的空白时间块颜色 */
+.cat-未记录 {
+    background-color: var(--c-未记录);
+}
+
+/* --- 当前时间指示器（横穿红线） --- */
+.mb-current-time-line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 0;
+    border-top: 1.5px solid rgba(255, 77, 79, 0.9);
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* --- 下个专注块起点（横穿橙色虚线） --- */
+.mb-next-focus-line {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 0;
+    border-top: 2px dashed rgba(255, 153, 0, 0.75);
+    z-index: 15;
+    pointer-events: none;
+}
+
+/* --- 文字标签锚点 --- */
+.mb-current-time-anchor, .mb-next-focus-anchor {
+    position: absolute;
+    height: 0;
+    width: 0;
+    z-index: 25;
+    pointer-events: none;
+}
+
+/* 红色当前时间 */
+.mb-ct-label {
+    color: rgb(255, 77, 79);
+    font-size: 16px;
+    bottom: 2px; 
+}
+
+/* 橙色专注预警：删掉 top/bottom，由 JS 动态注入 */
+.mb-nf-label {
+    color: rgb(255, 153, 0);
+    font-size: 16px;
+}
+
+/* --- 两个时间文字的通用背景与字体 --- */
+.mb-ct-label, .mb-nf-label {
+    position: absolute;
+    font-family: var(--font-monospace);
+    font-weight: 700;
+    padding: 0 5px;
+    border-radius: 4px;
+    white-space: nowrap;
+    background: var(--background-primary);
+    box-shadow: 0 0 0 1px var(--background-modifier-border); /* 微弱的边框，防止和底层网格融色 */
+}
+
+/* 当前时间：位于红线上方 */
+.mb-ct-label {
+    color: rgb(255, 77, 79);
+    font-size: 20px;
+    bottom: 2px; /* 贴在锚点（即红线）上面 2px 的位置 */
+}
+
+/* 专注预警：位于红线下方 */
+.mb-nf-label {
+    color: rgb(255, 153, 0);
+    font-size: 20px;
+    top: 2px; /* 贴在锚点（即红线）下面 2px 的位置 */
+}
+
+/* --- 根据锚点所在位置智能避让（左右对齐） --- */
+.mb-align-left {
+    left: 6px; /* 文本在锚点右侧展开，距离列边缘留出 6px 呼吸感 */
+}
+
+.mb-align-right {
+    right: 6px; /* 文本在锚点左侧展开（用于月末几天防溢出） */
+}
